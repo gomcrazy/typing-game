@@ -1,0 +1,194 @@
+/* ============================================================
+   홈 선택 화면 스타일
+   ============================================================ */
+.home-page {
+  min-height: 100vh;
+  background: #0f1117;
+  color: #e2e8f0;
+  font-family: 'Inter', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.home-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px 32px;
+  gap: 36px;
+}
+
+.home-header {
+  text-align: center;
+}
+
+.home-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #e8eaf0;
+  margin-bottom: 8px;
+}
+
+.home-subtitle {
+  color: #8b8fa8;
+  font-size: 1rem;
+}
+
+/* ── 게임 카드 ── */
+.home-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.home-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #1a1d27;
+  border: 1.5px solid #2d3148;
+  border-radius: 18px;
+  padding: 24px 22px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.18s, background 0.18s, transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.18s;
+  border-radius: 18px;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.home-card:active { transform: translateY(-1px); }
+
+.home-card-typing {
+  border-color: #6c63ff44;
+}
+.home-card-typing:hover {
+  border-color: #6c63ff;
+  background: #1a1d2f;
+  box-shadow: 0 8px 32px rgba(108,99,255,0.2);
+}
+
+.home-card-memory {
+  border-color: #7c3aed44;
+}
+.home-card-memory:hover {
+  border-color: #a78bfa;
+  background: #1a1a2e;
+  box-shadow: 0 8px 32px rgba(167,139,250,0.2);
+}
+
+.home-card-reaction {
+  border-color: #10b98144;
+}
+.home-card-reaction:hover {
+  border-color: #34d399;
+  background: #14251f;
+  box-shadow: 0 8px 32px rgba(52,211,153,0.18);
+}
+
+.home-card-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.home-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-card-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #e8eaf0;
+  margin-bottom: 6px;
+}
+
+.home-card-typing .home-card-title { color: #a09aff; }
+.home-card-memory .home-card-title { color: #c4b5fd; }
+.home-card-reaction .home-card-title { color: #6ee7b7; }
+
+.home-card-desc {
+  font-size: 0.875rem;
+  color: #8b8fa8;
+  line-height: 1.55;
+}
+
+.home-card-arrow {
+  font-size: 1.3rem;
+  color: #475569;
+  flex-shrink: 0;
+  transition: color 0.18s, transform 0.18s;
+}
+.home-card:hover .home-card-arrow {
+  color: #a09aff;
+  transform: translateX(4px);
+}
+.home-card-reaction:hover .home-card-arrow { color: #6ee7b7; }
+
+/* ── 푸터 ── */
+.home-footer {
+  text-align: center;
+  padding: 20px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.home-footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #475569;
+  font-size: 0.8rem;
+}
+
+.home-footer-link {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: color 0.15s;
+  font-family: inherit;
+}
+.home-footer-link:hover { color: #94a3b8; }
+
+.home-footer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: #374151;
+  font-size: 0.75rem;
+}
+
+/* ── 모바일 ── */
+@media (max-width: 480px) {
+  .home-title { font-size: 1.5rem; }
+  .home-card { padding: 18px 16px; gap: 14px; }
+  .home-card-icon { font-size: 2.2rem; }
+  .home-card-title { font-size: 1.1rem; }
+  .home-card-desc { font-size: 0.82rem; }
+}

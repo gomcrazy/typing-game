@@ -1,0 +1,29 @@
+kind = "video"
+videoAspectRatio = "16:9"
+previewPath = "/gomcrazy-promo/"
+title = "gomcrazy.lol Game Promo"
+description = "A short animated promo introducing the typing practice, memory-card, and reaction-speed games on gomcrazy.lol."
+version = "1.0.0"
+id = "artifacts/gomcrazy-promo"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/gomcrazy-promo/" ]
+localPort = 19703
+
+[services.development]
+run = "pnpm --filter @workspace/gomcrazy-promo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/gomcrazy-promo", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/gomcrazy-promo/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19703"
+BASE_PATH = "/gomcrazy-promo/"

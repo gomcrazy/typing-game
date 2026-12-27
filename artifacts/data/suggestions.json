@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1775970700567-lvk4r",
+    "word": "인공지능",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-n01mo",
+    "word": "머신러닝",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-65b94",
+    "word": "알고리즘",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-ku6ue",
+    "word": "cat",
+    "difficulty": "easy",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-wf0nx",
+    "word": "dog",
+    "difficulty": "easy",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-onvzf",
+    "word": "apple",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-f02a1",
+    "word": "banana",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-93zqq",
+    "word": "keyboard",
+    "difficulty": "hard",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-kv4nh",
+    "word": "amazing",
+    "difficulty": "normal",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  },
+  {
+    "id": "1775970700567-5hcvh",
+    "word": "beautiful",
+    "difficulty": "hard",
+    "submittedAt": "2026-04-12T05:11:40.567Z"
+  }
+]
