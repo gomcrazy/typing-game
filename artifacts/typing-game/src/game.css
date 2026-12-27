@@ -972,6 +972,13 @@ html, body, #root {
   line-height: 1.6;
 }
 
+.g-info-ordered li > .g-info-item-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 .g-info-ordered li::before {
   content: counter(item);
   min-width: 22px;
