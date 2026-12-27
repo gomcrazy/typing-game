@@ -30,6 +30,11 @@ export default function PrivacyPage({ onBack }: Props) {
               <span><code>typingLeaderboard</code></span>
               <span>닉네임, 점수, 날짜 (기기 내 저장)</span>
             </div>
+            <div className="g-info-table-row">
+              <span>타수 계산기 기록</span>
+              <span><code>gomcrazy_korean_typing_records_v1</code></span>
+              <span>세션 길이, 타수, 정확도, 등급, 기록 시각 (브라우저에 저장)</span>
+            </div>
           </div>
         </section>
 
@@ -37,6 +42,7 @@ export default function PrivacyPage({ onBack }: Props) {
           <h2>2. 정보의 이용 목적</h2>
           <ul className="g-info-list">
             <li>게임 최고 점수 및 순위보드를 기기에 유지하기 위함</li>
+            <li>타수 계산기 타임어택 기록은 이 기기에만 저장하며 서버로 전송하지 않습니다</li>
             <li>마케팅, 광고, 분석 등 다른 목적으로는 사용하지 않습니다</li>
           </ul>
         </section>

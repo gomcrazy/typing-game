@@ -60,6 +60,9 @@
   transition: border-color 0.18s, background 0.18s, transform 0.15s, box-shadow 0.15s;
   position: relative;
   overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
 }
 
 .home-card::before {
@@ -74,6 +77,11 @@
 .home-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.home-card:focus-visible {
+  outline: 3px solid #7dd3fc;
+  outline-offset: 4px;
 }
 
 .home-card:active { transform: translateY(-1px); }
@@ -105,6 +113,27 @@
   box-shadow: 0 8px 32px rgba(52,211,153,0.18);
 }
 
+.home-card-calculator {
+  border-color: #38bdf844;
+}
+.home-card-calculator:hover {
+  border-color: #38bdf8;
+  background: #14232d;
+  box-shadow: 0 8px 32px rgba(56,189,248,0.18);
+}
+.home-card-calculator-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  border: 1px solid #38bdf84d;
+  border-radius: 12px;
+  color: #7dd3fc;
+  background: #38bdf814;
+  font-size: 1.55rem;
+  font-weight: 800;
+}
+
 .home-card-icon {
   font-size: 2.8rem;
   line-height: 1;
@@ -126,6 +155,7 @@
 .home-card-typing .home-card-title { color: #a09aff; }
 .home-card-memory .home-card-title { color: #c4b5fd; }
 .home-card-reaction .home-card-title { color: #6ee7b7; }
+.home-card-calculator .home-card-title { color: #7dd3fc; }
 
 .home-card-desc {
   font-size: 0.875rem;
@@ -144,6 +174,7 @@
   transform: translateX(4px);
 }
 .home-card-reaction:hover .home-card-arrow { color: #6ee7b7; }
+.home-card-calculator:hover .home-card-arrow { color: #7dd3fc; }
 
 /* ── 푸터 ── */
 .home-footer {

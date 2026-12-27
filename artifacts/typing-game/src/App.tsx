@@ -5,6 +5,7 @@ import PrivacyPage from "./PrivacyPage";
 import UpdateLogPage from "./UpdateLogPage";
 import MemoryGamePage from "./MemoryGamePage";
 import ReactionTestPage from "./ReactionTestPage";
+import KoreanTypingCalculatorPage from "./KoreanTypingCalculatorPage";
 import HomeScreen from "./HomeScreen";
 import AdBanner from "./components/AdBanner";
 
@@ -76,8 +77,9 @@ const WORD_LIST = {
 };
 
 type Difficulty = "easy" | "normal" | "hard";
-type Page = "home" | "game" | "guide" | "privacy" | "updatelog" | "memory" | "reaction";
+type Page = "home" | "game" | "guide" | "privacy" | "updatelog" | "memory" | "reaction" | "calculator";
 
+const CANONICAL_ORIGIN = "https://www.gomcrazy.lol";
 const DIFF_LABEL: Record<Difficulty, string> = { easy: "쉬움", normal: "보통", hard: "어려움" };
 const DIFF_EMOJI: Record<Difficulty, string>  = { easy: "🟢", normal: "🟡", hard: "🔴" };
 
@@ -804,9 +806,60 @@ function GamePage({ onGuide, onPrivacy, onUpdateLog, onHome }: { onGuide: () => 
    루트 앱
    ============================================================ */
 export default function App() {
-  const [page, setPage] = useState<Page>(() =>
-    new URLSearchParams(window.location.search).get("game") === "reaction" ? "reaction" : "home"
-  );
+  const [page, setPage] = useState<Page>(() => {
+    const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+    if (pathname === "/typing-calculator") return "calculator";
+    return new URLSearchParams(window.location.search).get("game") === "reaction" ? "reaction" : "home";
+  });
+
+  useEffect(() => {
+    const isCalculator = page === "calculator";
+    const metadata = isCalculator
+      ? {
+          title: "한글 타수·글자수 계산기 | 실시간 CPM 타임어택",
+          description: "한글 글자수, 단어수, 줄수, UTF-8 바이트를 실시간 계산하고 30초·60초 타임어택으로 타수와 정확도를 기록해 보세요.",
+          url: `${CANONICAL_ORIGIN}/typing-calculator`,
+        }
+      : {
+          title: "타자 연습 게임 | gomcrazy",
+          description: "60초 타자 연습, 기억력 카드, 반응속도 테스트를 한곳에서 즐기고 기록을 확인해 보세요.",
+          url: `${CANONICAL_ORIGIN}/`,
+        };
+
+    document.title = metadata.title;
+    const metaEntries: Array<[string, string, string]> = [
+      ["name", "description", metadata.description],
+      ["property", "og:title", metadata.title],
+      ["property", "og:description", metadata.description],
+      ["property", "og:url", metadata.url],
+      ["property", "og:type", "website"],
+      ["property", "og:image", `${CANONICAL_ORIGIN}/opengraph.jpg`],
+      ["name", "twitter:card", "summary_large_image"],
+      ["name", "twitter:title", metadata.title],
+      ["name", "twitter:description", metadata.description],
+      ["name", "twitter:image", `${CANONICAL_ORIGIN}/opengraph.jpg`],
+    ];
+
+    for (const [attribute, name, content] of metaEntries) {
+      let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${name}"]`);
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, name);
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    }
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = metadata.url;
+  }, [page]);
+
+  if (page === "calculator") return <KoreanTypingCalculatorPage />;
   if (page === "guide")     return <GuidePage     onBack={() => setPage("home")} />;
   if (page === "privacy")   return <PrivacyPage   onBack={() => setPage("home")} />;
   if (page === "updatelog") return <UpdateLogPage onBack={() => setPage("home")} />;

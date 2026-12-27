@@ -48,6 +48,19 @@ export default function HomeScreen({ onTyping, onMemory, onReaction, onGuide, on
             </div>
             <span className="home-card-arrow" aria-hidden="true">→</span>
           </button>
+
+          <a
+            className="home-card home-card-calculator"
+            href="/typing-calculator"
+            data-testid="link-open-calculator"
+          >
+            <span className="home-card-icon home-card-calculator-icon" aria-hidden="true">가</span>
+            <div className="home-card-body">
+              <h2 className="home-card-title">타수·글자수 계산기</h2>
+              <p className="home-card-desc">실시간 글자수 통계와 30초·60초 한글 타임어택을 즐겨보세요.</p>
+            </div>
+            <span className="home-card-arrow" aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
 
