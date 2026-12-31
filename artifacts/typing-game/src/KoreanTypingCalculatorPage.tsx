@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import AdBanner from "./components/AdBanner";
 import "./typing-calculator.css";
 
 type Props = { onBack?: () => void };
@@ -216,8 +217,10 @@ export default function KoreanTypingCalculatorPage({ onBack = () => { window.loc
   }
 
   return (
-    <main className="ktc-page">
-      <div className="ktc-shell">
+    <>
+      <AdBanner position="top" />
+      <main className="ktc-page">
+        <div className="ktc-shell">
         <header className="ktc-header">
           <button className="ktc-back" type="button" onClick={onBack} data-testid="button-typing-calculator-back">
             <span aria-hidden="true">←</span> 게임 선택
@@ -372,7 +375,9 @@ export default function KoreanTypingCalculatorPage({ onBack = () => { window.loc
         )}
 
         <footer className="ktc-footer"><span>gomcrazy.lol</span><span>입력 내용은 서버로 전송되지 않습니다.</span></footer>
-      </div>
-    </main>
+        </div>
+      </main>
+      <AdBanner position="bottom" />
+    </>
   );
 }

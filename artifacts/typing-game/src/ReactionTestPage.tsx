@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import AdBanner from "./components/AdBanner";
 import "./reaction.css";
 
 type Props = { onBack: () => void };
@@ -216,8 +217,10 @@ export default function ReactionTestPage({ onBack }: Props) {
   }[phase];
 
   return (
-    <main className="reaction-page">
-      <div className="reaction-shell">
+    <>
+      <AdBanner position="top" />
+      <main className="reaction-page">
+        <div className="reaction-shell">
         <header className="reaction-header">
           <button className="reaction-back" type="button" onClick={onBack} data-testid="button-reaction-back">
             <span aria-hidden="true">←</span> 게임 선택
@@ -368,7 +371,9 @@ export default function ReactionTestPage({ onBack }: Props) {
           <span>gomcrazy.lol</span>
           <span>짧게 집중하고, 기록으로 확인하세요.</span>
         </footer>
-      </div>
-    </main>
+        </div>
+      </main>
+      <AdBanner position="bottom" />
+    </>
   );
 }
